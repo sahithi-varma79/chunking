@@ -1,0 +1,21 @@
+import re
+
+text = """
+Machine learning is a field of artificial intelligence.
+It allows computers to learn from data.
+Deep learning is a subset of machine learning.
+Neural networks are used in deep learning.
+Machine learning is widely used today.
+"""
+
+def sentence_chunk(text, sentences_per_chunk=1):
+    # split on punctuation followed by space OR newline
+    sentences = re.split(r'(?<=[.!?])\s+', text.strip())
+
+    chunks = []
+    for i in range(0, len(sentences), sentences_per_chunk):
+        chunks.append(" ".join(sentences[i:i+sentences_per_chunk]))
+
+    return chunks
+
+print(sentence_chunk(text))

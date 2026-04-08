@@ -1,0 +1,17 @@
+text = """
+Machine learning is a field of artificial intelligence.
+It allows computers to learn from data.
+Deep learning is a subset of machine learning.
+Neural networks are used in deep learning.
+"""
+
+def fixed_size_chunk(text, chunk_size=10):
+    chunks = []
+    for i in range(0, len(text), chunk_size):
+        chunks.append(text[i:i+chunk_size])
+    return chunks
+
+chunks = fixed_size_chunk(text)
+
+for i, chunk in enumerate(chunks):
+    print(f"Chunk {i+1}:", chunk)

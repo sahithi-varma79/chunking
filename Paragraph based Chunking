@@ -1,0 +1,11 @@
+text = """
+Machine learning is a field of artificial intelligence.
+It allows computers to learn from data.
+Deep learning is a subset of machine learning.
+Neural networks are used in deep learning.
+Machine learning is widely used today.
+"""
+def paragraph_chunk(text):
+    return text.strip().split("\n\n")
+
+print(paragraph_chunk(text))

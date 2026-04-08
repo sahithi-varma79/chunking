@@ -1,0 +1,18 @@
+text = """
+Machine learning is a field of artificial intelligence.
+It allows computers to learn from data.
+Deep learning is a subset of machine learning.
+Neural networks are used in deep learning.
+Machine learning is widely used today.
+"""
+def token_chunk(text, tokens_per_chunk=10):
+    words = text.split()
+    chunks = []
+    
+    for i in range(0, len(words), tokens_per_chunk):
+        chunk = " ".join(words[i:i+tokens_per_chunk])
+        chunks.append(chunk)
+    
+    return chunks
+
+print(token_chunk(text))
